@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+export COMPOSE_PROJECT_NAME="performance-$$"
+trap './compose down -v' EXIT
+./compose up -d --wait
+python3 benchmark.py
+./db -qAt < pruning.sql

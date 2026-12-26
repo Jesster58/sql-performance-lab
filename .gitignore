@@ -1,0 +1,5 @@
+/target/
+/.tools/
+.env
+/rejects.csv
+/results/
